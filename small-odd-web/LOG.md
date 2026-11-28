@@ -67,3 +67,9 @@ Live fold prose 20/20 at 390 and 1280 (gate-1128-sow2.js). Taps 48px, 0 fails. H
 - Skipped: Crawler Zoo (never), FIX 2, 10, 11, 16, 18, 20, 22, 23, 25, 28, 29, 62; no verdict 4 (PicoPlayer), 5 (Pink Trombone).
 - Maker = X handle field only when it starts with @. Tags: games, maps, archives, tools, art, weird. Added 11/27 for 1-30, 11/28 for 31-68.
 - Rebuild: python3 tools/build_catalog.py; published at /small-odd-web/catalog.json by build-sow.mjs. Prior art notes: PRIOR-ART.md.
+
+## 2026-11-28 ~4:05 PM CT: standalone build step 2 (REAL VISUALS + card grid)
+- Every card has a real screenshot: tools/thumbs.py crops Dash's curation shots (top 16:9) to 640x360 webp (54 files, 861 KB, avg 16 KB); first 3 also get a 960x720 4:3 crop for the featured slot. Clever Dates captured live at 1280x800 (tools/capture.py, shots-extra/).
+- All 53 source shots viewed on contact sheets (/workspace/mason/sow-catalog-2026-11-28/sheet-1..5.png). None dropped. Flags: Click Click Click is mostly white (that is the site); Tiny València has a small support popup in a corner; Bastardica name has a mild swear (Shears PASS).
+- Page is generated from data/catalog.json by build-sow.mjs: framed cards (border, shadow, mini browser bar with the domain) so a screenshot never reads as our header; name and why line under each image; tag chip, ours chip, maker link only from the X handle field.
+- Phone: featured newest card full width (a.hero, 0.388 at 390), then a 2-column grid. Desktop: 4-column grid, featured spans 2x2. Lede is the live count ("54 sites, newest first."). Signup band and submit link after the first 5 cards. Old seven-card images removed.
