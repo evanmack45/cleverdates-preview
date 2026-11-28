@@ -110,10 +110,24 @@ Source: /workspace/shears/cuts/cleverdates.com-small-odd-web-standalone-2026-11-
 6. og.jpg replaced with a 1200x630 share image (159 KB): SVG wordmark plus six Shears-PASS thumbs (Enfilade, Tiny València, EarthCiv, Steve Lacey Travels, Lofi Cities, Silk). None of ours. og:image and twitter:image stay https://cleverdates.com/small-odd-web/img/og.jpg.
 7. LOG timestamps for the six standalone steps now use the git commit times in America/Chicago. See the correction note above.
 
-## 2026-11-28 4:15 PM CT: featured screenshot contain at 1280 (Shears CUT at 6dd360e)  [commit 451f4c7, 16:15:35 CT]
+## 2026-11-28 4:15 PM CT: featured screenshot contain at 1280 (Shears CUT at 6dd360e)  [commit 374f788, 16:15:35 CT]
 Source: /workspace/shears/cuts/cleverdates.com-small-odd-web-standalone-2026-11-28-6dd360e.md. All 47a91ef cut items had already passed.
 
 Added, in the existing min-width 900px rule: `object-fit: contain; object-position: left top` on `.card.featured img`. Did not give the featured image `aspect-ratio: 4 / 3` or `flex: none` (that would put home fold prose at 36). Left the 390 rule (`height: 340px`) alone.
 
 Local measure, all 7 pages, official fold prose unchanged: home 17/29, games 11/33, maps 14/25, archives 13/29, tools 17/32, art 18/21, weird 33/31. Hero image at 390 still 0.368. At 1280 the Enfilade wordmark and "London museums" are whole (home and Archives), and "Real front-page headlines." is whole on Games. A dark band sits under the 4:3 shot inside the square box, as Shears described.
+
+
+## 2026-11-28 4:38 PM CT: featured band, index the home page, recrop two thumbs  [16:38:00 CT]
+Source: Dash, with Shears's notes, after the 374f788 PASS.
+
+1. Featured card at 1280: the contain rule left a dark band under the 4:3 shot in the square 2x2 box. Cover + left top (option A) removed the band and kept fold prose, but clipped "Real front-page headlines." on Games. Giving the featured image `aspect-ratio: 4 / 3` with `flex: none` (and every variant that shrinks the image box that far) pulled the featured caption into the fold; home went to 36. The 4:3 box itself did not shrink the grid rows on home; the caption just moved up. Picked a middle path: at min-width 900px only, `.card.featured img` is `flex: none; aspect-ratio: 8 / 7; object-fit: cover; object-position: left top`. That shortens the image enough to kill the band, keeps the featured `.why` 31px below the 800px fold, and is still wide enough for the Games headline when the -lg thumb is an 8:7 crop. `.card.featured .card-link { flex: none }` packs the title, caption, and tag under the shot so the leftover height sits at the bottom of the card, not as a hole between caption and tag. The 390 rule (`height: 340px`) is unchanged. Featured -lg thumbs are now 960x840 8:7 crops from the curation sources; LEFT-anchored for enfilade, earthciv, armature, and lofi-cities, centered for the rest. Viewed featured clips on all 7 pages: no band, names and headlines whole, including Enfilade / "London museums" and "Real front-page headlines."
+
+2. Only the main /small-odd-web/ page is off noindex (robots meta removed on home). The 6 tag pages stay `noindex, nofollow`. Canonical remains the absolute `{{PAGE_URL}}` (https://cleverdates.com/small-odd-web/ on home). `build.mjs` now writes https://cleverdates.com/small-odd-web/ into sitemap.xml so a rebuild reproduces it. robots.txt is still `Allow: /`. No other cleverdates.com URLs or files were changed.
+
+3. Armature -lg recropped left so "HOLYBRO X500 V2" is whole. Lofi Cities -lg recropped left so "Manila" / "Afterglow over Manila Bay" are not nipped. Both viewed. Regular 16:9 thumbs were already full-frame.
+
+4. The previous LOG line for the contain commit now cites 374f788, not 451f4c7 (same commit after amend).
+
+Local official fold prose, all 7 pages, 390 then 1280: home 17/29, games 11/33, maps 14/25, archives 13/29, tools 17/32, art 18/21, weird 33/31. Hero image at 390 still 0.368.
 

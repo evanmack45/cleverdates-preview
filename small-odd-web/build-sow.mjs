@@ -40,7 +40,7 @@ function card(s, i, root) {
   return `      <li class="card${featured ? ' featured' : ''}" data-tag="${s.tag}" data-added="${s.added}">
         <a class="card-link${featured ? ' hero' : ''}" href="${esc(s.url)}">
           <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="domain">${esc(host(s.url))}</span></span>
-          <img src="${root}${thumb}" width="${featured ? 960 : 640}" height="${featured ? 720 : 360}" alt="Screenshot of ${esc(s.name)}"${i < TOP ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">
+          <img src="${root}${thumb}" width="${featured ? 960 : 640}" height="${featured ? 840 : 360}" alt="Screenshot of ${esc(s.name)}"${i < TOP ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">
           <span class="cap"><span class="name">${esc(s.name)}</span><p class="why">${esc(s.why)}</p></span>
         </a>
         <div class="credit card-meta">
@@ -66,6 +66,7 @@ function render(tag) {
     .replaceAll('{{H1}}', tag ? TAG_LABEL[tag] : 'A front page for odd little websites.')
     .replaceAll('{{LEDE}}', lede)
     .replaceAll('{{PAGE_URL}}', BASE + (tag ? tag + '/' : ''))
+    .replaceAll('  {{ROBOTS_META}}\n', tag ? '  <meta name="robots" content="noindex, nofollow">\n' : '')
     .replaceAll('{{FIRST_URL}}', esc(sites[0].url))
     .replace('{{TAG_NAV}}', nav)
     .replace('{{ODD_DATA}}', JSON.stringify(sites.map((s) => [s.name, s.url, s.why])).replace(/</g, '\\u003c'))
