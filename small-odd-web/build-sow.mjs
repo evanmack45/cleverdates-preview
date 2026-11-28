@@ -28,19 +28,19 @@ function copyTree(from, to) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 
-function card(s, i) {
+function card(s, i, root) {
   const featured = i === 0;
   const thumb = `img/sites/${s.id}${featured ? '-lg' : ''}.webp`;
   if (!existsSync(join(src, thumb))) throw new Error(`missing thumbnail ${thumb}; run tools/thumbs.py`);
   const meta = [
-    `<span class="tag">${TAG_LABEL[s.tag]}</span>`,
+    `<a class="tag" href="${root}${s.tag}/">${TAG_LABEL[s.tag]}</a>`,
     s.ours ? '<span class="ours">ours</span>' : '',
     s.maker ? `<a href="https://x.com/${esc(s.maker.slice(1))}">${esc(s.maker)}</a>` : '',
   ].filter(Boolean).join('\n          ');
   return `      <li class="card${featured ? ' featured' : ''}" data-tag="${s.tag}" data-added="${s.added}">
         <a class="card-link${featured ? ' hero' : ''}" href="${esc(s.url)}">
           <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="domain">${esc(host(s.url))}</span></span>
-          <img src="${thumb}" width="${featured ? 960 : 640}" height="${featured ? 720 : 360}" alt="Screenshot of ${esc(s.name)}"${i < TOP ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">
+          <img src="${root}${thumb}" width="${featured ? 960 : 640}" height="${featured ? 720 : 360}" alt="Screenshot of ${esc(s.name)}"${i < TOP ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">
           <span class="cap"><span class="name">${esc(s.name)}</span><span class="why">${esc(s.why)}</span></span>
         </a>
         <div class="credit card-meta">
@@ -49,18 +49,41 @@ function card(s, i) {
       </li>`;
 }
 
+const BASE = 'https://cleverdates.com/small-odd-web/';
+const template = readFileSync(join(src, 'index.html'), 'utf8');
+
+// One page per view: Newest (all sites) at the root, one per tag at /<tag>/. Same template.
+function render(tag) {
+  const root = tag ? '../' : './';
+  const list = tag ? sites.filter((s) => s.tag === tag) : sites;
+  if (tag) for (let i = 1; i < list.length; i++) if (list[i].ours && list[i - 1].ours) throw new Error('ours twice in a row');
+  const nav = [['', 'Newest'], ...catalog.tags.map((t) => [t, TAG_LABEL[t]])]
+    .map(([t, label]) => `      <a href="${root}${t ? t + '/' : ''}"${t === (tag || '') ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
+  const lede = tag ? `${list.length} sites in ${TAG_LABEL[tag]}, newest first.` : `${list.length} sites, newest first.`;
+  const html = template
+    .replaceAll('{{ROOT}}', root)
+    .replaceAll('{{TITLE}}', tag ? `${TAG_LABEL[tag]} · Small Odd Web` : 'Small Odd Web')
+    .replaceAll('{{H1}}', tag ? TAG_LABEL[tag] : 'Small Odd Web')
+    .replaceAll('{{LEDE}}', lede)
+    .replaceAll('{{PAGE_URL}}', BASE + (tag ? tag + '/' : ''))
+    .replaceAll('{{FIRST_URL}}', esc(sites[0].url))
+    .replace('{{TAG_NAV}}', nav)
+    .replace('{{ODD_DATA}}', JSON.stringify(sites.map((s) => [s.name, s.url, s.why])).replace(/</g, '\\u003c'))
+    .replace('{{CARDS_TOP}}', list.slice(0, TOP).map((s, i) => card(s, i, root)).join('\n'))
+    .replace('{{CARDS_REST}}', list.slice(TOP).map((s, i) => card(s, i + TOP, root)).join('\n'));
+  if (/\{\{|crawlerzoo|labyrinth/.test(html)) throw new Error('template placeholder or banned link left in page');
+  const dir = tag ? join(out, tag) : out;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), html);
+  return list.length;
+}
+
 rmSync(out, { recursive: true, force: true });
 copyTree(src, out);
 
-const html = readFileSync(join(src, 'index.html'), 'utf8')
-  .replaceAll('{{COUNT}}', String(sites.length))
-  .replaceAll('{{FIRST_URL}}', esc(sites[0].url))
-  .replace('{{ODD_DATA}}', JSON.stringify(sites.map((s) => [s.name, s.url, s.why])).replace(/</g, '\\u003c'))
-  .replace('{{CARDS_TOP}}', sites.slice(0, TOP).map(card).join('\n'))
-  .replace('{{CARDS_REST}}', sites.slice(TOP).map((s, i) => card(s, i + TOP)).join('\n'));
-if (/\{\{|crawlerzoo|labyrinth/.test(html)) throw new Error('template placeholder or banned link left in index.html');
-writeFileSync(join(out, 'index.html'), html);
+render(null);
+const counts = catalog.tags.map((t) => `${t} ${render(t)}`).join(', ');
 
 // The catalog (every Shears-PASS row, built by tools/build_catalog.py) ships as public JSON.
 copyFileSync(join(here, 'data', 'catalog.json'), join(out, 'catalog.json'));
-console.log(`built ${out}: ${sites.length} cards`);
+console.log(`built ${out}: ${sites.length} cards; tags: ${counts}`);

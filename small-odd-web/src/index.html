@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Small Odd Web</title>
-  <meta name="description" content="{{COUNT}} sites, newest first.">
-  <link rel="canonical" href="https://cleverdates.com/small-odd-web/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{LEDE}}">
+  <link rel="canonical" href="{{PAGE_URL}}">
+  <link rel="icon" href="{{ROOT}}favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{{ROOT}}fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ROOT}}fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ROOT}}fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ROOT}}css/site.css">
   <meta property="og:title" content="Small Odd Web">
-  <meta property="og:description" content="{{COUNT}} sites, newest first.">
-  <meta property="og:url" content="https://cleverdates.com/small-odd-web/">
+  <meta property="og:description" content="{{LEDE}}">
+  <meta property="og:url" content="{{PAGE_URL}}">
   <meta property="og:image" content="https://cleverdates.com/small-odd-web/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Small Odd Web">
-  <meta name="twitter:description" content="{{COUNT}} sites, newest first.">
+  <meta name="twitter:description" content="{{LEDE}}">
   <meta name="twitter:image" content="https://cleverdates.com/small-odd-web/img/og.jpg">
 </head>
 <body>
   <a class="skip" href="#lead">Skip to the list</a>
   <header class="top">
-    <a class="brand" href="./">
+    <a class="brand" href="{{ROOT}}">
       <svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
         <rect x="2" y="4" width="28" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
         <path d="M2 14h28M16 14v14" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -39,10 +39,14 @@
 
   <main>
     <header class="intro">
-      <h1>Small Odd Web</h1>
-      <p class="lede">{{COUNT}} sites, newest first.</p>
+      <h1>{{H1}}</h1>
+      <p class="lede">{{LEDE}}</p>
       <a class="random" id="random" href="{{FIRST_URL}}" target="_blank" rel="noopener">Take me somewhere odd</a>
     </header>
+
+    <nav class="tags" aria-label="Browse by tag">
+{{TAG_NAV}}
+    </nav>
 
     <ul class="grid" id="lead" aria-label="Newest odd sites">
 {{CARDS_TOP}}
@@ -86,9 +90,9 @@
     <p>The list is from the Small Odd Web queue, newest first. Our own sites never lead, and they only show up occasionally.</p>
     <p><a href="https://www.afternic.com/domain/cleverdates.com" rel="noopener">This domain is for sale.</a></p>
   </footer>
-  <script src="js/config.js"></script>
-  <script src="js/signup.js"></script>
+  <script src="{{ROOT}}js/config.js"></script>
+  <script src="{{ROOT}}js/signup.js"></script>
   <script type="application/json" id="odd-data">{{ODD_DATA}}</script>
-  <script src="js/odd.js"></script>
+  <script src="{{ROOT}}js/odd.js"></script>
 </body>
 </html>

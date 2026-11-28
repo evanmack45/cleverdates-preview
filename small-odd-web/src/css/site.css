@@ -266,7 +266,7 @@ h1 {
   object-position: top;
   background: #2a2633;
 }
-.card.featured img { aspect-ratio: auto; height: 272px; object-position: left top; }
+.card.featured img { aspect-ratio: auto; height: 272px; }
 .cap { display: block; padding: 10px 10px 4px; }
 .name {
   display: block;
@@ -295,6 +295,8 @@ h1 {
   color: #9b958b;
 }
 .card-meta a { display: inline-flex; align-items: center; min-height: 24px; color: #c8c2b6; }
+a.tag { text-decoration: none; }
+a.tag:hover { background: #3d3849; color: #f2efe8; }
 .tag, .ours {
   display: inline-flex;
   align-items: center;
@@ -375,4 +377,29 @@ body.has-oddbar { padding-bottom: 88px; }
   .random { width: auto; display: inline-flex; min-width: 22rem; margin-top: 20px; }
   .oddbar { left: 50%; right: auto; transform: translateX(-50%); width: min(760px, calc(100% - 32px)); }
   .oddbar-why { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+
+/* Tag browse: plain links, one static page per tag. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 16px 14px;
+}
+.tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #3d3849;
+  border-radius: 999px;
+  color: #f2efe8;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.tags a:hover { border-color: #ff8a5b; color: #ffd0b8; }
+.tags a[aria-current="page"] { background: #f2efe8; border-color: #f2efe8; color: #16141c; }
+@media (min-width: 900px) {
+  .tags { padding: 4px 32px 18px; max-width: 1280px; margin: 0 auto; }
 }

@@ -79,3 +79,8 @@ Live fold prose 20/20 at 390 and 1280 (gate-1128-sow2.js). Taps 48px, 0 fails. H
 - Bar fixed at the bottom of our page: "Opened in a new tab", site name (and why line at desktop), "Next odd site" (48px), close (48px). Deck is a shuffle in sessionStorage: no repeats until all 54 are dealt.
 - Test (tools-free Playwright, external pages stubbed): 54 opens = 54 unique catalog URLs; bar name matches the last opened site; close hides the bar.
 - Fix: commit 217c655 dropped the shared .go button style with the old card CSS, so the live "Get the list" button lost its fill. Restored. Chrome domain label 11.5px -> 12px (gate P1).
+
+## 2026-11-28 ~4:50 PM CT: standalone build step 4 (browse by tag)
+- Tag row under the random button: Newest (default, the home page) plus Games, Maps, Archives, Tools, Art, Just weird. Plain links to static pages /small-odd-web/<tag>/ rendered by build-sow.mjs from the same template (no JS, no layout shift). Counts: games 14, maps 9, archives 4, tools 7, art 11, weird 9.
+- Each card's tag chip links to its tag page. Tag pages: h1 = tag, lede "N sites in Tag, newest first.", canonical/og:url = own URL, noindex kept. Featured slot gets a 960x720 crop (top-centered; Enfilade left-anchored for its logo).
+- Link check: 74 internal refs across 7 pages, 0 bad. 48px chips; no tap failures; hero 0.388 at 390.
