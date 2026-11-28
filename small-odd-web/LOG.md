@@ -109,3 +109,11 @@ Source: /workspace/shears/cuts/cleverdates.com-small-odd-web-standalone-2026-11-
 5. Tiny València re-shot at 1280x800 after dismissing the Patreon popup (the ✕). Click Click Click re-shot after clicks and moves, with the site's Achievements / narration log open. Both viewed and kept. Sources in shots-extra/ (catalog id tiny-val-ncia.png, click-click-click.png); thumbs regenerated.
 6. og.jpg replaced with a 1200x630 share image (159 KB): SVG wordmark plus six Shears-PASS thumbs (Enfilade, Tiny València, EarthCiv, Steve Lacey Travels, Lofi Cities, Silk). None of ours. og:image and twitter:image stay https://cleverdates.com/small-odd-web/img/og.jpg.
 7. LOG timestamps for the six standalone steps now use the git commit times in America/Chicago. See the correction note above.
+
+## 2026-11-28 4:15 PM CT: featured screenshot contain at 1280 (Shears CUT at 6dd360e)  [commit 451f4c7, 16:15:35 CT]
+Source: /workspace/shears/cuts/cleverdates.com-small-odd-web-standalone-2026-11-28-6dd360e.md. All 47a91ef cut items had already passed.
+
+Added, in the existing min-width 900px rule: `object-fit: contain; object-position: left top` on `.card.featured img`. Did not give the featured image `aspect-ratio: 4 / 3` or `flex: none` (that would put home fold prose at 36). Left the 390 rule (`height: 340px`) alone.
+
+Local measure, all 7 pages, official fold prose unchanged: home 17/29, games 11/33, maps 14/25, archives 13/29, tools 17/32, art 18/21, weird 33/31. Hero image at 390 still 0.368. At 1280 the Enfilade wordmark and "London museums" are whole (home and Archives), and "Real front-page headlines." is whole on Games. A dark band sits under the 4:3 shot inside the square box, as Shears described.
+
