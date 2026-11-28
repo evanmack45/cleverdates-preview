@@ -104,14 +104,13 @@ a:hover { color: #ffd0b8; }
   text-decoration: none;
   font-weight: 700;
 }
-.brand { font-family: Fraunces, "Fraunces fallback", Georgia, serif; font-size: 1.05rem; }
-.mark { display: block; width: 32px; height: 32px; flex: none; color: #ff6a3d; }
+.brand img { display: block; width: 199px; height: 30px; }
 .toplink { font-size: 1rem; }
 
 .intro { padding: 16px 16px 8px; }
 h1 {
   margin: 0 0 8px;
-  font: 700 2.15rem/1.1 Fraunces, "Fraunces fallback", Georgia, serif;
+  font: 700 1.9rem/1.12 Fraunces, "Fraunces fallback", Georgia, serif;
   letter-spacing: -0.02em;
 }
 .lede { margin: 0; font-size: 1.05rem; color: #d5d0c6; max-width: 28rem; }
@@ -143,8 +142,17 @@ h1 {
 
 @media (min-width: 900px) {
   .top { padding: 8px 32px; }
-  .intro { padding: 20px 32px 8px; }
-  h1 { font-size: 3rem; }
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 32px;
+    align-items: end;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 32px 10px;
+  }
+  .intro .random { grid-column: 2; grid-row: 1 / span 2; margin: 0 0 6px; }
+  h1 { font-size: 2.6rem; }
   .foot { padding: 28px 32px 56px; }
 }
 
@@ -315,6 +323,7 @@ a.tag:hover { background: #3d3849; color: #f2efe8; }
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0 32px; max-width: 1280px; margin-left: auto; margin-right: auto; }
   .card.featured { grid-column: span 2; grid-row: span 2; }
+  .card:not(.featured) .why { -webkit-line-clamp: 2; }
   .card.featured img { flex: 1 1 0; min-height: 300px; height: auto; aspect-ratio: auto; }
   .signup { margin: 12px 32px 32px; }
 }
@@ -401,6 +410,6 @@ body.has-oddbar { padding-bottom: 88px; }
 .tags a:hover { border-color: #ff8a5b; color: #ffd0b8; }
 .tags a[aria-current="page"] { background: #f2efe8; border-color: #f2efe8; color: #16141c; }
 @media (min-width: 900px) {
-  .tags { padding: 4px 32px 18px; max-width: 1280px; margin: 0 auto; }
+  .tags { padding: 4px 32px 14px; max-width: 1280px; margin: 0 auto; }
 }
 .signup-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }

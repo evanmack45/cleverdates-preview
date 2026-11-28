@@ -63,7 +63,7 @@ function render(tag) {
   const html = template
     .replaceAll('{{ROOT}}', root)
     .replaceAll('{{TITLE}}', tag ? `${TAG_LABEL[tag]} · Small Odd Web` : 'Small Odd Web')
-    .replaceAll('{{H1}}', tag ? TAG_LABEL[tag] : 'Small Odd Web')
+    .replaceAll('{{H1}}', tag ? TAG_LABEL[tag] : 'A front page for odd little websites.')
     .replaceAll('{{LEDE}}', lede)
     .replaceAll('{{PAGE_URL}}', BASE + (tag ? tag + '/' : ''))
     .replaceAll('{{FIRST_URL}}', esc(sites[0].url))
