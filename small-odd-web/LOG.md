@@ -61,3 +61,9 @@ Live SHA, grep, visual-qa-gate, and shots: see the next entry after Pages builds
 https://cleverdates.com/small-odd-web/ public files, all 27, SHA-match e54ea0f29571fdbfa24018b2f75c77f5db36388f. `#signup-title` is exactly "Get new odd sites by email." `grep -ci "a week\|five odd"` is 0 on the live HTML and on the shipped JS (signup.js and config.js). Robot-check line is still there. "Submit your odd site" sits below the first card (top 1123 at 390, 1052 at 1280), out of both first screens.
 
 Live fold prose 20/20 at 390 and 1280 (gate-1128-sow2.js). Taps 48px, 0 fails. Hero a.hero 0.502 at 390 and 0.519 at 1280 (both ≥0.35; was 0.436 / 0.449). The 1280 img.hero-shot visible box is 0.346 because the image is max-width 854px in a 1280px anchor; the official measurer selects a.hero first. Cards unchanged. visual-qa-gate PASS, no P0; Lighthouse mobile 100/100/100/69, CLS 0, LCP 1.2s. Out: /workspace/mason/sow-golive-live-2026-11-28/gate-copyfix. Shots (viewed): /workspace/mason/sow-golive-live-2026-11-28/phone-390-fold-copyfix@2x.png and desktop-1280-fold-copyfix@2x.png. Form not submitted.
+
+## 2026-11-28 ~3:35 PM CT: standalone build step 1 (CATALOG)
+- data/catalog.json: 54 sites (53 Shears-PASS third-party rows from queue.md + queue-31-60.md, plus Clever Dates labeled ours, top of the 11/27 group, never first, cap 1 in 6 enforced by build_catalog.py asserts).
+- Skipped: Crawler Zoo (never), FIX 2, 10, 11, 16, 18, 20, 22, 23, 25, 28, 29, 62; no verdict 4 (PicoPlayer), 5 (Pink Trombone).
+- Maker = X handle field only when it starts with @. Tags: games, maps, archives, tools, art, weird. Added 11/27 for 1-30, 11/28 for 31-68.
+- Rebuild: python3 tools/build_catalog.py; published at /small-odd-web/catalog.json by build-sow.mjs. Prior art notes: PRIOR-ART.md.

@@ -21,4 +21,6 @@ function copyTree(from, to) {
 
 rmSync(out, { recursive: true, force: true });
 copyTree(src, out);
+// The catalog (every Shears-PASS row, built by tools/build_catalog.py) ships as public JSON.
+copyFileSync(join(here, 'data', 'catalog.json'), join(out, 'catalog.json'));
 console.log(`built ${out}`);
