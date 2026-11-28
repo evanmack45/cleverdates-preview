@@ -403,3 +403,4 @@ body.has-oddbar { padding-bottom: 88px; }
 @media (min-width: 900px) {
   .tags { padding: 4px 32px 18px; max-width: 1280px; margin: 0 auto; }
 }
+.signup-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }

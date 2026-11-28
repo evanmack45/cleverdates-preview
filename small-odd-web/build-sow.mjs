@@ -84,6 +84,34 @@ copyTree(src, out);
 render(null);
 const counts = catalog.tags.map((t) => `${t} ${render(t)}`).join(', ');
 
+// RSS of additions, newest first, straight from the catalog.
+const rfc822 = (d) => new Date(`${d}T12:00:00-06:00`).toUTCString().replace('GMT', '+0000');
+const items = sites.map((s) => {
+  const desc = [s.why, s.maker ? `Made by ${s.maker}.` : '', s.ours ? 'This one is ours.' : '', `Tag: ${TAG_LABEL[s.tag]}.`].filter(Boolean).join(' ');
+  return `    <item>
+      <title>${esc(s.name)}</title>
+      <link>${esc(s.url)}</link>
+      <guid isPermaLink="true">${esc(s.url)}</guid>
+      <description>${esc(desc)}</description>
+      <category>${TAG_LABEL[s.tag]}</category>
+      <pubDate>${rfc822(s.added)}</pubDate>
+    </item>`;
+}).join('\n');
+const newest = sites.map((s) => s.added).sort().at(-1);
+writeFileSync(join(out, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Small Odd Web</title>
+    <link>${BASE}</link>
+    <atom:link href="${BASE}feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Odd little websites, newest first.</description>
+    <language>en-us</language>
+    <lastBuildDate>${rfc822(newest)}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`);
+
 // The catalog (every Shears-PASS row, built by tools/build_catalog.py) ships as public JSON.
 copyFileSync(join(here, 'data', 'catalog.json'), join(out, 'catalog.json'));
 console.log(`built ${out}: ${sites.length} cards; tags: ${counts}`);
