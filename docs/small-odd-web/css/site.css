@@ -275,11 +275,15 @@ h1 {
   background: #2a2633;
 }
 .card.featured img { aspect-ratio: auto; height: 272px; }
+@media (max-width: 639px) {
+  .card.featured img { height: 340px; object-position: left top; }
+}
 .cap { display: block; padding: 10px 10px 4px; }
 .name {
   display: block;
   font: 700 1rem/1.2 Fraunces, "Fraunces fallback", Georgia, serif;
 }
+p.why { margin: 4px 0 0; }
 .why {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -323,6 +327,7 @@ a.tag:hover { background: #3d3849; color: #f2efe8; }
 @media (min-width: 900px) {
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0 32px; max-width: 1280px; margin-left: auto; margin-right: auto; }
   .card.featured { grid-column: span 2; grid-row: span 2; }
+  .card:not(.featured) img { aspect-ratio: 4 / 3; }
   .card:not(.featured) .why { -webkit-line-clamp: 2; }
   .card.featured img { flex: 1 1 0; min-height: 300px; height: auto; aspect-ratio: auto; }
   .signup { margin: 12px 32px 32px; }

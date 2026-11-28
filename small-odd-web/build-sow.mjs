@@ -41,7 +41,7 @@ function card(s, i, root) {
         <a class="card-link${featured ? ' hero' : ''}" href="${esc(s.url)}">
           <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="domain">${esc(host(s.url))}</span></span>
           <img src="${root}${thumb}" width="${featured ? 960 : 640}" height="${featured ? 720 : 360}" alt="Screenshot of ${esc(s.name)}"${i < TOP ? (featured ? ' fetchpriority="high"' : '') : ' loading="lazy"'} decoding="async">
-          <span class="cap"><span class="name">${esc(s.name)}</span><span class="why">${esc(s.why)}</span></span>
+          <span class="cap"><span class="name">${esc(s.name)}</span><p class="why">${esc(s.why)}</p></span>
         </a>
         <div class="credit card-meta">
           ${meta}

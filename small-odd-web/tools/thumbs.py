@@ -16,7 +16,8 @@ LEFT = {'enfilade'}  # featured crops whose logo sits at the far left
 # Featured slots: the newest few overall plus the newest in each tag (each tag page features its first site).
 LG = {s['id'] for s in sites[:3]} | {next(s['id'] for s in sites if s['tag'] == t) for t in {s['tag'] for s in sites}}
 for s in sites:
-    src = CUR / s['shot_src'] if s['shot_src'] else HERE / 'shots-extra' / f"{s['id']}.png"
+    extra = HERE / 'shots-extra' / f"{s['id']}.png"
+    src = extra if extra.exists() else (CUR / s['shot_src'] if s['shot_src'] else extra)
     im = Image.open(src).convert('RGB')
     w, h = im.size
     if s['id'] in LG:

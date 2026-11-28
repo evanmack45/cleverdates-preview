@@ -40,6 +40,11 @@ WHY = {
     8: "Spin a globe of dots and you're listening to a live radio station somewhere else.",
     9: "A short look out a stranger's window somewhere in the world, then another.",
     14: 'A little pond in a jar. Start some algae and leave it running.',
+    49: 'A ball drops down a pegboard while everyone online trades shares on which side it ends up.',
+    59: "Rent's due. You have a modular synth and a phone that won't stop ringing.",
+    63: 'Each statement traced to a source or marked as an estimate.',
+    53: 'The tech demos 3dfx, ATI and Nvidia released to show off old graphics cards.',
+    36: 'A fake 1999 website for a New Jersey collections crew.',
 }
 
 def slug(s):
