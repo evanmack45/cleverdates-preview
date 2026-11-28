@@ -41,6 +41,7 @@
     <header class="intro">
       <h1>Small Odd Web</h1>
       <p class="lede">{{COUNT}} sites, newest first.</p>
+      <a class="random" id="random" href="{{FIRST_URL}}" target="_blank" rel="noopener">Take me somewhere odd</a>
     </header>
 
     <ul class="grid" id="lead" aria-label="Newest odd sites">
@@ -70,6 +71,16 @@
     </ul>
   </main>
 
+  <div class="oddbar" id="oddbar" role="region" aria-label="Your odd site" hidden>
+    <div class="oddbar-text">
+      <span class="oddbar-label">Opened in a new tab</span>
+      <strong id="oddbar-name"></strong>
+      <span id="oddbar-why" class="oddbar-why"></span>
+    </div>
+    <a class="go oddbar-next" id="oddbar-next" href="{{FIRST_URL}}" target="_blank" rel="noopener">Next odd site</a>
+    <button type="button" class="oddbar-close" id="oddbar-close" aria-label="Close this bar">&times;</button>
+  </div>
+
   <footer class="foot">
     <p class="removal">Made this? Want it removed or credited differently? <a href="mailto:hello@cleverdates.com">hello@cleverdates.com</a></p>
     <p>The list is from the Small Odd Web queue, newest first. Our own sites never lead, and they only show up occasionally.</p>
@@ -77,5 +88,7 @@
   </footer>
   <script src="js/config.js"></script>
   <script src="js/signup.js"></script>
+  <script type="application/json" id="odd-data">{{ODD_DATA}}</script>
+  <script src="js/odd.js"></script>
 </body>
 </html>

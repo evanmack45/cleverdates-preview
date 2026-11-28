@@ -73,3 +73,9 @@ Live fold prose 20/20 at 390 and 1280 (gate-1128-sow2.js). Taps 48px, 0 fails. H
 - All 53 source shots viewed on contact sheets (/workspace/mason/sow-catalog-2026-11-28/sheet-1..5.png). None dropped. Flags: Click Click Click is mostly white (that is the site); Tiny València has a small support popup in a corner; Bastardica name has a mild swear (Shears PASS).
 - Page is generated from data/catalog.json by build-sow.mjs: framed cards (border, shadow, mini browser bar with the domain) so a screenshot never reads as our header; name and why line under each image; tag chip, ours chip, maker link only from the X handle field.
 - Phone: featured newest card full width (a.hero, 0.388 at 390), then a 2-column grid. Desktop: 4-column grid, featured spans 2x2. Lede is the live count ("54 sites, newest first."). Signup band and submit link after the first 5 cards. Old seven-card images removed.
+
+## 2026-11-28 ~4:30 PM CT: standalone build step 3 (random button + next bar)
+- "Take me somewhere odd" (64px, under the lede): a real link with target=_blank; js/odd.js swaps in a dealt site on click, so no popup blocker and it still opens the newest site without JS. No iframes.
+- Bar fixed at the bottom of our page: "Opened in a new tab", site name (and why line at desktop), "Next odd site" (48px), close (48px). Deck is a shuffle in sessionStorage: no repeats until all 54 are dealt.
+- Test (tools-free Playwright, external pages stubbed): 54 opens = 54 unique catalog URLs; bar name matches the last opened site; close hides the bar.
+- Fix: commit 217c655 dropped the shared .go button style with the old card CSS, so the live "Get the list" button lost its fill. Restored. Chrome domain label 11.5px -> 12px (gate P1).

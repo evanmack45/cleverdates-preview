@@ -116,6 +116,21 @@ h1 {
 }
 .lede { margin: 0; font-size: 1.05rem; color: #d5d0c6; max-width: 28rem; }
 
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 2px solid #ff6a3d;
+  border-radius: 999px;
+  background: #ff6a3d;
+  color: #16141c;
+  font: 700 1rem/1 "Atkinson Hyperlegible", "Atkinson fallback", system-ui, sans-serif;
+  text-decoration: none;
+}
+.go:hover { background: #ff8a5b; color: #16141c; border-color: #ff8a5b; }
+
 .foot {
   padding: 24px 16px 40px;
   border-top: 1px solid #3a3646;
@@ -242,7 +257,7 @@ h1 {
   white-space: nowrap;
   text-overflow: ellipsis;
   color: #b9b3a8;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .card img {
   width: 100%;
@@ -300,4 +315,64 @@ h1 {
   .card.featured { grid-column: span 2; grid-row: span 2; }
   .card.featured img { flex: 1 1 0; min-height: 300px; height: auto; aspect-ratio: auto; }
   .signup { margin: 12px 32px 32px; }
+}
+
+/* Random button and the "next odd site" bar */
+.random {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  margin: 16px 0 4px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: #ff6a3d;
+  color: #16141c;
+  font: 700 1.3rem/1.1 Fraunces, "Fraunces fallback", Georgia, serif;
+  text-decoration: none;
+  box-shadow: 0 6px 0 #b8431f;
+}
+.random::after { content: "\2197"; font-family: "Atkinson Hyperlegible", "Atkinson fallback", system-ui, sans-serif; }
+.random:hover { background: #ff8a5b; color: #16141c; }
+.random:active { transform: translateY(3px); box-shadow: 0 3px 0 #b8431f; }
+.oddbar {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  background: #f2efe8;
+  color: #16141c;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.oddbar[hidden] { display: none; }
+.oddbar-text { flex: 1; min-width: 0; line-height: 1.25; }
+.oddbar-label { display: block; font-size: 0.78rem; color: #5a5466; }
+.oddbar-text strong { display: block; font-family: Fraunces, "Fraunces fallback", Georgia, serif; font-size: 1.05rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.oddbar-why { display: none; color: #3a3646; font-size: 0.9rem; }
+.oddbar-next { flex: none; }
+.oddbar-close {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #16141c;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.oddbar-close:hover { background: #e2ddd2; }
+body.has-oddbar { padding-bottom: 88px; }
+@media (min-width: 900px) {
+  .random { width: auto; display: inline-flex; min-width: 22rem; margin-top: 20px; }
+  .oddbar { left: 50%; right: auto; transform: translateX(-50%); width: min(760px, calc(100% - 32px)); }
+  .oddbar-why { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }

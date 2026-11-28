@@ -54,6 +54,8 @@ copyTree(src, out);
 
 const html = readFileSync(join(src, 'index.html'), 'utf8')
   .replaceAll('{{COUNT}}', String(sites.length))
+  .replaceAll('{{FIRST_URL}}', esc(sites[0].url))
+  .replace('{{ODD_DATA}}', JSON.stringify(sites.map((s) => [s.name, s.url, s.why])).replace(/</g, '\\u003c'))
   .replace('{{CARDS_TOP}}', sites.slice(0, TOP).map(card).join('\n'))
   .replace('{{CARDS_REST}}', sites.slice(TOP).map((s, i) => card(s, i + TOP)).join('\n'));
 if (/\{\{|crawlerzoo|labyrinth/.test(html)) throw new Error('template placeholder or banned link left in index.html');
