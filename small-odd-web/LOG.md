@@ -131,3 +131,15 @@ Source: Dash, with Shears's notes, after the 374f788 PASS.
 
 Local official fold prose, all 7 pages, 390 then 1280: home 17/29, games 11/33, maps 14/25, archives 13/29, tools 17/32, art 18/21, weird 33/31. Hero image at 390 still 0.368.
 
+
+## 2026-11-28 6:07 PM CT: standalone smalloddweb.com root build  [18:07:00 CT]
+Dash: Small Odd Web gets its own domain, smalloddweb.com. He will deploy to Cloudflare. Due Sun 11/29 12 PM CT. No live cleverdates Pages change; no redirects; Kit form 10255637 not submitted.
+
+BASE is configurable (`--base` or `SOW_BASE`), defaulting to https://smalloddweb.com/ when `build-sow.mjs` is run directly. Canonical, og:url, og:image, twitter:image, the RSS alternate link, and the feed channel `<link>` / atom:self all use BASE. Item `<link>`/`<guid>` stay the listed site URLs (including the ours card at https://cleverdates.com/). Asset paths stay relative (`./` on home, `../` on tag pages) so they work when the folder is served at /. Tag pages stay noindex at /<tag>/. Home is indexable.
+
+`node small-odd-web/build-sow.mjs` writes `site-build/sow-root/` (not dist; gitignored so it is not committed). The folder is fully reproducible from that command. It includes sitemap.xml (home only), robots.txt (`Allow: /` plus a Sitemap line), and a 404.html in the site's style (root-absolute asset paths so it still works when the 404 is shown at a nested missing URL). The Afternic "This domain is for sale" footer is omitted in this build. The submit link stays https://cleverdates.com/odd-preview/. Kit form 10255637 is unchanged. The removal line no longer uses hello@cleverdates.com (it points at the submit link instead).
+
+`build.mjs` now sets `SOW_BASE=https://cleverdates.com/small-odd-web/`, `SOW_OUT=docs/small-odd-web`, and `SOW_SALE_FOOTER=1` before importing the sow builder, so a normal cleverdates build still writes the for-sale footer and the cleverdates base into docs/ only. A `node build.mjs` run after these script changes reproduced docs/ byte-for-byte against the 553cbbc snapshot (121 files, manifest sha256 0945d58556ff948e00591d30d4cfb69f02c2e30c522bf11f5e2184fe60025dff).
+
+Local serve at http://127.0.0.1:8877/ (folder served at /). Crawl of home, six tag pages, feed, and local assets: 0 broken. W3C feed validator: valid RSS. A missing path returns the styled 404 with its CSS/fonts/logo all 200. Official fold prose, all 7 pages, 390 then 1280: home 17/29, games 11/33, maps 14/25, archives 13/29, tools 17/32, art 18/21, weird 33/31. Hero image at 390 still 0.368. Tap fails 0. CLS 0/0/0. visual-qa-gate PASS. grep for 'a week', 'weekly', 'five', crawlerzoo, labyrinth: 0. 54 cards, 54 feed items. Shots: /workspace/mason/sow-root-2026-11-28/.
+

@@ -1,19 +1,65 @@
-// Builds the Small Odd Web gallery into ../docs/small-odd-web/ (cleverdates.com/small-odd-web/).
-// Called at the end of site-build/build.mjs after odd-preview. Writes only inside docs/small-odd-web/
-// and never touches the C2 home, sitemap, robots.txt, or /odd-preview/.
+// Builds the Small Odd Web gallery.
+//
+// Standalone root (default when this file is run directly; Dash deploys to Cloudflare):
+//   node small-odd-web/build-sow.mjs
+//   node small-odd-web/build-sow.mjs --base https://smalloddweb.com/ --out sow-root
+// Writes ../sow-root/ (or --out), served at /. BASE defaults to https://smalloddweb.com/.
+// Includes sitemap.xml (home only), robots.txt, and 404.html. No for-sale footer.
+// Does not write into docs/.
+//
+// Clever Dates pipeline (build.mjs sets SOW_BASE, SOW_OUT, SOW_SALE_FOOTER=1):
+//   Writes only inside docs/small-odd-web/, keeps the Afternic footer and
+//   https://cleverdates.com/small-odd-web/ base. Never touches the C2 home,
+//   the cleverdates sitemap/robots, or /odd-preview/.
+//
 // Every card, the count, and catalog.json come from data/catalog.json (tools/build_catalog.py).
 import { mkdirSync, copyFileSync, readdirSync, statSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, 'src');
-const out = join(here, '..', 'docs', 'small-odd-web');
+const direct = !!(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url);
+
+function argValue(name) {
+  const i = process.argv.indexOf(name);
+  if (i === -1) return undefined;
+  const next = process.argv[i + 1];
+  if (!next || next.startsWith('-')) return true;
+  return next;
+}
+
+function normalizeBase(b) {
+  if (!b) throw new Error('BASE is empty');
+  return b.endsWith('/') ? b : b + '/';
+}
+
+if (!direct && (!process.env.SOW_BASE || !process.env.SOW_OUT)) {
+  throw new Error('importing build-sow.mjs requires SOW_BASE and SOW_OUT (set by build.mjs)');
+}
+
+const BASE = normalizeBase(argValue('--base') || process.env.SOW_BASE || 'https://smalloddweb.com/');
+const out = resolve(argValue('--out') || process.env.SOW_OUT || join(here, '..', 'sow-root'));
+const saleFooter = argValue('--sale-footer') === true || process.env.SOW_SALE_FOOTER === '1';
+const rootFiles = argValue('--root-files') === true || process.env.SOW_ROOT_FILES === '1' || (direct && argValue('--root-files') !== '0');
+
+const docsSow = resolve(here, '..', 'docs', 'small-odd-web');
+if (rootFiles && (out === docsSow || out.startsWith(docsSow + '/'))) {
+  throw new Error('refusing to write root files (sitemap/robots/404) into docs/small-odd-web/');
+}
+
 const catalog = JSON.parse(readFileSync(join(here, 'data', 'catalog.json'), 'utf8'));
 const sites = catalog.sites;
 const TOP = 5; // featured card + one row; the signup band sits after these
 
 const TAG_LABEL = { games: 'Games', maps: 'Maps', archives: 'Archives', tools: 'Tools', art: 'Art', weird: 'Just weird' };
+
+const FOOTER_REMOVAL = saleFooter
+  ? 'Made this? Want it removed or credited differently? <a href="mailto:hello@cleverdates.com">hello@cleverdates.com</a>'
+  : 'Made this? Want it removed or credited differently? Use the submit link above.';
+const FOOTER_SALE = saleFooter
+  ? '    <p><a href="https://www.afternic.com/domain/cleverdates.com" rel="noopener">This domain is for sale.</a></p>\n'
+  : '';
 
 function copyTree(from, to) {
   mkdirSync(to, { recursive: true });
@@ -49,7 +95,6 @@ function card(s, i, root) {
       </li>`;
 }
 
-const BASE = 'https://cleverdates.com/small-odd-web/';
 const template = readFileSync(join(src, 'index.html'), 'utf8');
 
 // One page per view: Newest (all sites) at the root, one per tag at /<tag>/. Same template.
@@ -62,10 +107,13 @@ function render(tag) {
   const lede = tag ? `${list.length} sites in ${TAG_LABEL[tag]}, newest first.` : `${list.length} sites, newest first.`;
   const html = template
     .replaceAll('{{ROOT}}', root)
+    .replaceAll('{{BASE}}', BASE)
     .replaceAll('{{TITLE}}', tag ? `${TAG_LABEL[tag]} · Small Odd Web` : 'Small Odd Web')
     .replaceAll('{{H1}}', tag ? TAG_LABEL[tag] : 'A front page for odd little websites.')
     .replaceAll('{{LEDE}}', lede)
     .replaceAll('{{PAGE_URL}}', BASE + (tag ? tag + '/' : ''))
+    .replaceAll('{{FOOTER_REMOVAL}}', FOOTER_REMOVAL)
+    .replaceAll('{{FOOTER_SALE}}', FOOTER_SALE)
     .replaceAll('  {{ROBOTS_META}}\n', tag ? '  <meta name="robots" content="noindex, nofollow">\n' : '')
     .replaceAll('{{FIRST_URL}}', esc(sites[0].url))
     .replace('{{TAG_NAV}}', nav)
@@ -115,4 +163,43 @@ ${items}
 
 // The catalog (every Shears-PASS row, built by tools/build_catalog.py) ships as public JSON.
 copyFileSync(join(here, 'data', 'catalog.json'), join(out, 'catalog.json'));
-console.log(`built ${out}: ${sites.length} cards; tags: ${counts}`);
+
+if (rootFiles) {
+  writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+  writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${BASE}</loc></url></urlset>\n`);
+  writeFileSync(join(out, '404.html'), `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · Small Odd Web</title>
+  <link rel="canonical" href="${BASE}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#msg">Skip to the message</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/logo.svg" width="199" height="30" alt="Small Odd Web"></a>
+    <a class="toplink" href="https://x.com/smalloddweb">@smalloddweb</a>
+  </header>
+  <main>
+    <header class="intro">
+      <h1 id="msg">That page isn't here.</h1>
+      <p class="lede">The list of odd little websites is on the home page.</p>
+      <a class="go" href="/">Back to Small Odd Web</a>
+    </header>
+  </main>
+  <footer class="foot">
+    <p>The list is from the Small Odd Web queue, newest first. Our own sites never lead, and they only show up occasionally.</p>
+  </footer>
+</body>
+</html>
+`);
+}
+
+console.log(`built ${out}: ${sites.length} cards; tags: ${counts}; base ${BASE}${rootFiles ? '; root files on' : ''}`);

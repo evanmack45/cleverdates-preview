@@ -12,18 +12,18 @@
   <link rel="preload" href="{{ROOT}}fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ROOT}}fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ROOT}}css/site.css">
-  <link rel="alternate" type="application/rss+xml" title="Small Odd Web" href="https://cleverdates.com/small-odd-web/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Small Odd Web" href="{{BASE}}feed.xml">
   <meta property="og:title" content="Small Odd Web">
   <meta property="og:description" content="{{LEDE}}">
   <meta property="og:url" content="{{PAGE_URL}}">
-  <meta property="og:image" content="https://cleverdates.com/small-odd-web/img/og.jpg">
+  <meta property="og:image" content="{{BASE}}img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Small Odd Web">
   <meta name="twitter:description" content="{{LEDE}}">
-  <meta name="twitter:image" content="https://cleverdates.com/small-odd-web/img/og.jpg">
+  <meta name="twitter:image" content="{{BASE}}img/og.jpg">
 </head>
 <body>
   <a class="skip" href="#lead">Skip to the list</a>
@@ -84,10 +84,9 @@
   </div>
 
   <footer class="foot">
-    <p class="removal">Made this? Want it removed or credited differently? <a href="mailto:hello@cleverdates.com">hello@cleverdates.com</a></p>
+    <p class="removal">{{FOOTER_REMOVAL}}</p>
     <p>The list is from the Small Odd Web queue, newest first. Our own sites never lead, and they only show up occasionally.</p>
-    <p><a href="https://www.afternic.com/domain/cleverdates.com" rel="noopener">This domain is for sale.</a></p>
-  </footer>
+{{FOOTER_SALE}}  </footer>
   <script src="{{ROOT}}js/config.js"></script>
   <script src="{{ROOT}}js/signup.js"></script>
   <script type="application/json" id="odd-data">{{ODD_DATA}}</script>

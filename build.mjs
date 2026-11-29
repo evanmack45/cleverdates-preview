@@ -397,4 +397,9 @@ console.log(`built ${out}: 366 dates, example ${EX.m}/${EX.d} rank ${EX.rank}`);
 await import('./odd/build-odd.mjs');
 
 // Small Odd Web gallery (Dash go-live 11/28 1:37 PM CT): docs/small-odd-web/. Home is in the sitemap and indexable; tag pages stay noindex and are not listed.
+// Explicit BASE/OUT/footer so a default smalloddweb.com root build never writes into docs/.
+process.env.SOW_BASE = SITE + 'small-odd-web/';
+process.env.SOW_OUT = join(out, 'small-odd-web');
+process.env.SOW_SALE_FOOTER = '1';
+delete process.env.SOW_ROOT_FILES;
 await import('./small-odd-web/build-sow.mjs');
