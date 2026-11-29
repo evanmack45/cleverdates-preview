@@ -388,7 +388,7 @@ for (const f of readdirSync(join(here, 'src/fonts'))) copyFileSync(join(here, 's
 copyFileSync(join(here, 'data/dates.json'), join(out, 'data/dates.json'));
 copyFileSync(join(here, 'data/LICENSE-fivethirtyeight-CC-BY-4.0.txt'), join(out, 'data/LICENSE-fivethirtyeight-CC-BY-4.0.txt'));
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc><lastmod>2026-11-27</lastmod></url><url><loc>${RB}</loc></url><url><loc>${MC}</loc></url><url><loc>${SITE}small-odd-web/</loc></url></urlset>\n`);
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc><lastmod>2026-11-27</lastmod></url><url><loc>${RB}</loc></url><url><loc>${MC}</loc></url></urlset>\n`);
 writeFileSync(join(out, 'CNAME'), 'cleverdates.com\n');
 writeFileSync(join(out, '.nojekyll'), '');
 console.log(`built ${out}: 366 dates, example ${EX.m}/${EX.d} rank ${EX.rank}`);
@@ -396,10 +396,8 @@ console.log(`built ${out}: 366 dates, example ${EX.m}/${EX.d} rank ${EX.rank}`);
 // Small Odd Web "submit your odd site" preview (noindex, unlinked): docs/odd-preview/. Dash order 11/28 12:25 PM CT, BOARD line 91.
 await import('./odd/build-odd.mjs');
 
-// Small Odd Web gallery (Dash go-live 11/28 1:37 PM CT): docs/small-odd-web/. Home is in the sitemap and indexable; tag pages stay noindex and are not listed.
-// Explicit BASE/OUT/footer so a default smalloddweb.com root build never writes into docs/.
-process.env.SOW_BASE = SITE + 'small-odd-web/';
-process.env.SOW_OUT = join(out, 'small-odd-web');
-process.env.SOW_SALE_FOOTER = '1';
-delete process.env.SOW_ROOT_FILES;
-await import('./small-odd-web/build-sow.mjs');
+// Small Odd Web has moved to https://smalloddweb.com/. docs/small-odd-web/ is now
+// redirect pages plus a one-item move-notice feed (no gallery assets, not in the sitemap).
+// The gallery is built by: node small-odd-web/build-sow.mjs → sow-root/
+// (Dash redeploys the Cloudflare Worker from a commit).
+await import('./small-odd-web/build-redirects.mjs');

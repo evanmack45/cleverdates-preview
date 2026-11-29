@@ -7,10 +7,10 @@
 // Includes sitemap.xml (home only), robots.txt, and 404.html. No for-sale footer.
 // Does not write into docs/.
 //
-// Clever Dates pipeline (build.mjs sets SOW_BASE, SOW_OUT, SOW_SALE_FOOTER=1):
-//   Writes only inside docs/small-odd-web/, keeps the Afternic footer and
-//   https://cleverdates.com/small-odd-web/ base. Never touches the C2 home,
-//   the cleverdates sitemap/robots, or /odd-preview/.
+// The live gallery ships at https://smalloddweb.com/ (Cloudflare Worker from sow-root/).
+// The cleverdates.com/small-odd-web/ URLs are redirect pages written by
+// build-redirects.mjs (called from build.mjs). This file is not called by
+// build.mjs and never writes into docs/.
 //
 // Every card, the count, and catalog.json come from data/catalog.json (tools/build_catalog.py).
 import { mkdirSync, copyFileSync, readdirSync, statSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
